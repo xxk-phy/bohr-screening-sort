@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "C0",
+      "name": "result.json 可解析",
+      "ok": true,
+      "detail": "result.json"
+    },
+    {
+      "id": "C1",
+      "name": "case_id 与案例一致",
+      "ok": true,
+      "detail": "result=case-demo-001 case=case-demo-001"
+    },
+    {
+      "id": "C2",
+      "name": "容器字段 results 为列表",
+      "ok": true,
+      "detail": "type=list"
+    },
+    {
+      "id": "C3",
+      "name": "记录数与 summary 一致",
+      "ok": true,
+      "detail": "summary=4 actual=4"
+    },
+    {
+      "id": "C4",
+      "name": "每条记录含契约字段",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "C5",
+      "name": "DOI 均可回溯到原始响应",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "C6",
+      "name": "evidence.json 覆盖全部记录",
+      "ok": true,
+      "detail": "evidence=4 records=4"
+    },
+    {
+      "id": "C7",
+      "name": "每条记录有来源链",
+      "ok": true,
+      "detail": "with_chain=4/4"
+    },
+    {
+      "id": "C8",
+      "name": "状态与缺口一致",
+      "ok": true,
+      "detail": "status=partial gaps_high=2"
+    },
+    {
+      "id": "C9",
+      "name": "记录顺序稳定（按 ID 升序）",
+      "ok": true,
+      "detail": "first=['fed:323db2801d5e', 'fed:3490a8616063', 'fed:954a18ff32c3']"
+    },
+    {
+      "id": "C10",
+      "name": "单源记录已显式标注",
+      "ok": true,
+      "detail": "n_single=3 gap_declared=True"
+    },
+    {
+      "id": "C11",
+      "name": "结果指纹已生成",
+      "ok": true,
+      "detail": "digest=3098628f535f"
+    }
+  ],
+  "digest": "3098628f535f",
+  "n_records": 4,
+  "container": "results",
+  "failed": []
+}
