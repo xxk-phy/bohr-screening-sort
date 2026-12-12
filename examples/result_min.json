@@ -1,0 +1,629 @@
+{
+  "case_id": "case-demo-001",
+  "status": "partial",
+  "schema_version": "1.0",
+  "generated_by": "bohr-federated-search/1.0",
+  "contract": {
+    "source_key": "output_contract",
+    "container": "results",
+    "fields": [
+      "abstract",
+      "authors",
+      "doi",
+      "evidence_ref",
+      "journal",
+      "status",
+      "title",
+      "type",
+      "year"
+    ],
+    "note": "按案例 output_contract（output_contract）自适应填充；未识别字段保留 default+extra"
+  },
+  "summary": {
+    "n_records": 4,
+    "n_single_source": 3,
+    "n_multi_source": 1,
+    "n_sources_expected": 4,
+    "n_sources_ok": 3,
+    "n_sources_partial": 0,
+    "n_sources_failed": 1,
+    "provenance_completeness": 1.0,
+    "n_conflicts_resolved": 5,
+    "n_gaps_high": 2,
+    "n_gaps_medium": 0
+  },
+  "sources": [
+    {
+      "source": "crossref",
+      "coverage": "full",
+      "records_returned": 2,
+      "error_classes": []
+    },
+    {
+      "source": "europepmc",
+      "coverage": "full",
+      "records_returned": 3,
+      "error_classes": []
+    },
+    {
+      "source": "openalex",
+      "coverage": "full",
+      "records_returned": 1,
+      "error_classes": []
+    },
+    {
+      "source": "pubmed",
+      "coverage": "not_attempted",
+      "records_returned": 0,
+      "error_classes": []
+    }
+  ],
+  "field_coverage": {
+    "title": {
+      "present": 4,
+      "unknown": 0,
+      "absent": 0,
+      "total": 4,
+      "coverage_rate": 1.0,
+      "sources_supporting": [
+        "crossref",
+        "europepmc"
+      ]
+    },
+    "authors": {
+      "present": 4,
+      "unknown": 0,
+      "absent": 0,
+      "total": 4,
+      "coverage_rate": 1.0,
+      "sources_supporting": [
+        "crossref",
+        "europepmc"
+      ]
+    },
+    "year": {
+      "present": 4,
+      "unknown": 0,
+      "absent": 0,
+      "total": 4,
+      "coverage_rate": 1.0,
+      "sources_supporting": [
+        "crossref",
+        "europepmc"
+      ]
+    },
+    "journal": {
+      "present": 4,
+      "unknown": 0,
+      "absent": 0,
+      "total": 4,
+      "coverage_rate": 1.0,
+      "sources_supporting": [
+        "crossref",
+        "europepmc"
+      ]
+    },
+    "doi": {
+      "present": 3,
+      "unknown": 0,
+      "absent": 1,
+      "total": 4,
+      "coverage_rate": 0.75,
+      "sources_supporting": [
+        "crossref",
+        "europepmc"
+      ]
+    },
+    "type": {
+      "present": 4,
+      "unknown": 0,
+      "absent": 0,
+      "total": 4,
+      "coverage_rate": 1.0,
+      "sources_supporting": [
+        "crossref",
+        "europepmc"
+      ]
+    },
+    "abstract": {
+      "present": 3,
+      "unknown": 0,
+      "absent": 1,
+      "total": 4,
+      "coverage_rate": 0.75,
+      "sources_supporting": [
+        "europepmc"
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "G-RETRACT",
+      "type": "retracted_work",
+      "severity": "high",
+      "evidence": {
+        "count": 1,
+        "items": [
+          {
+            "merged_id": "fed:ef65b892e974",
+            "title": "Retraction of quantum metrology claims"
+          }
+        ]
+      },
+      "statement": "1 条记录被识别为撤稿声明或含撤稿标记，引用前必须剔除或标注。",
+      "action": "在候选集中标记 excluded_retracted，不纳入后续分析"
+    },
+    {
+      "gap_id": "G-SRC-pubmed",
+      "type": "source_unavailable",
+      "severity": "high",
+      "source": "pubmed",
+      "evidence": {
+        "attempts": 1,
+        "error_classes": []
+      },
+      "statement": "pubmed 本轮未取得可用结果（未尝试），该库覆盖为缺口，结论不得当作已覆盖。",
+      "action": "换用备用字段/镜像接口重试；仍失败则在结论中列为未覆盖库"
+    },
+    {
+      "gap_id": "G-CONFLICT",
+      "type": "field_conflict",
+      "severity": "low",
+      "evidence": {
+        "count": 5,
+        "sample": [
+          {
+            "field": "authors",
+            "chosen": {
+              "value": [
+                {
+                  "family": "Zhang",
+                  "given": "Wei",
+                  "raw": "Zhang, Wei",
+                  "normalized": "zhang wei"
+                },
+                {
+                  "family": "Li",
+                  "given": "Qiang",
+                  "raw": "Li, Qiang",
+                  "normalized": "li qiang"
+                }
+              ],
+              "source": "crossref"
+            },
+            "rule": "按 SOURCE_RANK[authors] 取最高优先级；同级按 record_id 字典序",
+            "candidates": [
+              {
+                "source": "crossref",
+                "value": [
+                  {
+                    "family": "Zhang",
+                    "given": "Wei",
+                    "raw": "Zhang, Wei",
+                    "normalized": "zhang wei"
+                  },
+                  {
+                    "family": "Li",
+                    "given": "Qiang",
+                    "raw": "Li, Qiang",
+                    "normalized": "li qiang"
+                  }
+                ]
+              },
+              {
+                "source": "europepmc",
+                "value": [
+                  {
+                    "family": "Zhang",
+                    "given": "W",
+                    "raw": "Zhang W",
+                    "normalized": "zhang w"
+                  },
+                  {
+                    "family": "Li",
+                    "given": "Q.",
+                    "raw": "Li Q.",
+                    "normalized": "li q"
+                  }
+                ]
+              },
+              {
+                "source": "openalex",
+                "value": [
+                  {
+                    "family": "Zhang",
+                    "given": "Wei",
+                    "raw": "Wei Zhang",
+                    "normalized": "wei zhang"
+                  },
+                  {
+                    "family": "Li",
+                    "given": "Qiang",
+                    "raw": "Qiang Li",
+                    "normalized": "qiang li"
+                  }
+                ]
+              }
+            ],
+            "resolved": true
+          },
+          {
+            "field": "journal",
+            "chosen": {
+              "value": "Physical Review A",
+              "source": "crossref"
+            },
+            "rule": "按 SOURCE_RANK[journal] 取最高优先级；同级按 record_id 字典序",
+            "candidates": [
+              {
+                "source": "crossref",
+                "value": "Physical Review A"
+              },
+              {
+                "source": "europepmc",
+                "value": "Physical review. A"
+              }
+            ],
+            "resolved": true
+          },
+          {
+            "field": "type",
+            "chosen": {
+              "value": "journal-article",
+              "source": "crossref"
+            },
+            "rule": "按 SOURCE_RANK[type] 取最高优先级；同级按 record_id 字典序",
+            "candidates": [
+              {
+                "source": "crossref",
+                "value": "journal-article"
+              },
+              {
+                "source": "openalex",
+                "value": "article"
+              },
+              {
+                "source": "europepmc",
+                "value": "Journal Article"
+              }
+            ],
+            "resolved": true
+          },
+          {
+            "field": "abstract",
+            "chosen": {
+              "value": "We study the flow of quantum Fisher information in non-Markovian open quantum systems, with an emphasis on the role of the information backflow.",
+              "source": "europepmc"
+            },
+            "rule": "按 SOURCE_RANK[abstract] 取最高优先级；同级按 record_id 字典序",
+            "candidates": [
+              {
+                "source": "europepmc",
+                "value": "We study the flow of quantum Fisher information in non-Markovian open quantum systems, with an emphasis on the role of the information backflow."
+              },
+              {
+                "source": "crossref",
+                "value": "We study the flow of quantum Fisher information in non-Markovian open quantum systems."
+              },
+              {
+                "source": "openalex",
+                "value": "Quantum Fisher information flow in non-Markovian systems"
+              }
+            ],
+            "resolved": true
+          },
+          {
+            "field": "url",
+            "chosen": {
+              "value": "https://doi.org/10.1103/PhysRevA.101.012345",
+              "source": "crossref"
+            },
+            "rule": "按 SOURCE_RANK[url] 取最高优先级；同级按 record_id 字典序",
+            "candidates": [
+              {
+                "source": "crossref",
+                "value": "https://doi.org/10.1103/PhysRevA.101.012345"
+              },
+              {
+                "source": "openalex",
+                "value": "https://openalex.org/W3000000001"
+              }
+            ],
+            "resolved": true
+          }
+        ]
+      },
+      "statement": "存在 5 处跨库字段冲突，已按优先级规则消解并保留候选值。",
+      "action": "人工抽查高影响字段（年份、作者数、期刊）"
+    },
+    {
+      "gap_id": "G-SINGLE",
+      "type": "single_source_records",
+      "severity": "low",
+      "evidence": {
+        "count": 3,
+        "items": [
+          {
+            "merged_id": "fed:323db2801d5e",
+            "title": "Metrological advantage of non-Markovianity",
+            "source": "crossref"
+          },
+          {
+            "merged_id": "fed:954a18ff32c3",
+            "title": "Quantum Fisher information flow in non-Markovian open systems",
+            "source": "europepmc"
+          },
+          {
+            "merged_id": "fed:ef65b892e974",
+            "title": "Retraction of quantum metrology claims",
+            "source": "europepmc"
+          }
+        ]
+      },
+      "statement": "3 条记录只在一个库出现，未获第二来源交叉验证：可能是该库独有收录，也可能是其他库漏检。",
+      "action": "对这类记录单独复核题名/DOI，或在结论中标注为单源证据"
+    }
+  ],
+  "reference_comparison": {
+    "available": true,
+    "n_reference": 2,
+    "n_hit": 1,
+    "recall": 0.5,
+    "hits": [
+      {
+        "ref": "10.1103/physreva.101.012345",
+        "merged_id": "fed:3490a8616063"
+      }
+    ],
+    "misses": [
+      {
+        "ref": "10.1000/missing.ref",
+        "omission_type": "not_retrieved",
+        "attribution": "未在任何已查询来源的返回中出现",
+        "next_action": "改用题名/作者检索，或标注为未覆盖"
+      }
+    ],
+    "note": "命中按 DOI 优先、题名次之匹配；未命中一律记为未取回，不补造"
+  },
+  "artifacts": {
+    "evidence": "evidence.json",
+    "arbitration": "arbitration.csv",
+    "coverage": "coverage.json",
+    "merged": "merged.json",
+    "plan": "plan.json"
+  },
+  "contract_notes": [
+    "按案例 output_contract（output_contract）自适应填充；未识别字段保留 default+extra",
+    "契约字段 notes 无对应数据来源，置 null（未臆造）"
+  ],
+  "notes": null,
+  "contract_echo": {
+    "contract_key": "output_contract",
+    "container": "results",
+    "raw": {
+      "results": [
+        "title",
+        "authors",
+        "year",
+        "journal",
+        "doi",
+        "type",
+        "abstract"
+      ],
+      "notes": "每条结果需含来源与状态"
+    },
+    "mapping": {
+      "notes": "null_no_source"
+    }
+  },
+  "results": [
+    {
+      "abstract": null,
+      "authors": [
+        "Chen, Hao"
+      ],
+      "doi": "10.22331/q-2021-05-04-472",
+      "evidence_ref": "fed:323db2801d5e",
+      "journal": "Quantum",
+      "status": "complete",
+      "title": "Metrological advantage of non-Markovianity",
+      "type": "journal-article",
+      "year": 2021,
+      "_field_status": {
+        "title": "present",
+        "authors": "present",
+        "year": "present",
+        "journal": "present",
+        "volume": "present",
+        "issue": "absent",
+        "pages": "present",
+        "doi": "present",
+        "pmid": "absent",
+        "pmcid": "absent",
+        "arxiv_id": "absent",
+        "openalex_id": "absent",
+        "s2_id": "absent",
+        "type": "present",
+        "abstract": "absent",
+        "url": "present",
+        "publisher": "absent",
+        "language": "absent"
+      },
+      "_missing_fields": [
+        "issue",
+        "pmid",
+        "pmcid",
+        "arxiv_id",
+        "openalex_id",
+        "s2_id",
+        "abstract",
+        "publisher",
+        "language"
+      ],
+      "_conflicts": 0
+    },
+    {
+      "abstract": "We study the flow of quantum Fisher information in non-Markovian open quantum systems, with an emphasis on the role of the information backflow.",
+      "authors": [
+        "Zhang, Wei",
+        "Li, Qiang"
+      ],
+      "doi": "10.1103/PhysRevA.101.012345",
+      "evidence_ref": "fed:3490a8616063",
+      "journal": "Physical Review A",
+      "status": "complete",
+      "title": "Quantum Fisher information flow in non-Markovian open systems",
+      "type": "journal-article",
+      "year": 2020,
+      "_field_status": {
+        "title": "present",
+        "authors": "present",
+        "year": "present",
+        "journal": "present",
+        "volume": "present",
+        "issue": "present",
+        "pages": "present",
+        "doi": "present",
+        "pmid": "present",
+        "pmcid": "present",
+        "arxiv_id": "absent",
+        "openalex_id": "absent",
+        "s2_id": "absent",
+        "type": "present",
+        "abstract": "present",
+        "url": "present",
+        "publisher": "present",
+        "language": "present"
+      },
+      "_missing_fields": [
+        "arxiv_id",
+        "openalex_id",
+        "s2_id"
+      ],
+      "_conflicts": 5
+    },
+    {
+      "abstract": "Early preprint version of the same study.",
+      "authors": [
+        "Zhang, W."
+      ],
+      "doi": "10.1000/xyz.2018.001",
+      "evidence_ref": "fed:954a18ff32c3",
+      "journal": "arXiv preprint",
+      "status": "complete",
+      "title": "Quantum Fisher information flow in non-Markovian open systems",
+      "type": "Preprint",
+      "year": 2018,
+      "_field_status": {
+        "title": "present",
+        "authors": "present",
+        "year": "present",
+        "journal": "present",
+        "volume": "absent",
+        "issue": "absent",
+        "pages": "absent",
+        "doi": "present",
+        "pmid": "present",
+        "pmcid": "absent",
+        "arxiv_id": "absent",
+        "openalex_id": "absent",
+        "s2_id": "absent",
+        "type": "present",
+        "abstract": "present",
+        "url": "absent",
+        "publisher": "absent",
+        "language": "absent"
+      },
+      "_missing_fields": [
+        "volume",
+        "issue",
+        "pages",
+        "pmcid",
+        "arxiv_id",
+        "openalex_id",
+        "s2_id",
+        "url",
+        "publisher",
+        "language"
+      ],
+      "_conflicts": 0
+    },
+    {
+      "abstract": "Retraction notice.",
+      "authors": [
+        "Anonymous."
+      ],
+      "doi": null,
+      "evidence_ref": "fed:ef65b892e974",
+      "journal": "Journal of Irreproducible Results",
+      "status": "complete",
+      "title": "Retraction of quantum metrology claims",
+      "type": "Retraction",
+      "year": 2019,
+      "_field_status": {
+        "title": "present",
+        "authors": "present",
+        "year": "present",
+        "journal": "present",
+        "volume": "absent",
+        "issue": "absent",
+        "pages": "absent",
+        "doi": "absent",
+        "pmid": "present",
+        "pmcid": "absent",
+        "arxiv_id": "absent",
+        "openalex_id": "absent",
+        "s2_id": "absent",
+        "type": "present",
+        "abstract": "present",
+        "url": "absent",
+        "publisher": "absent",
+        "language": "absent"
+      },
+      "_missing_fields": [
+        "volume",
+        "issue",
+        "pages",
+        "doi",
+        "pmcid",
+        "arxiv_id",
+        "openalex_id",
+        "s2_id",
+        "url",
+        "publisher",
+        "language"
+      ],
+      "_conflicts": 0
+    }
+  ],
+  "run_meta": {
+    "steps": [
+      "introspect",
+      "plan",
+      "search",
+      "normalize",
+      "dedup",
+      "merge",
+      "coverage",
+      "emit"
+    ],
+    "n_queries": 4,
+    "sources_attempted": [
+      "crossref",
+      "europepmc",
+      "openalex",
+      "pubmed"
+    ],
+    "sources_ok": [
+      "crossref",
+      "europepmc",
+      "openalex"
+    ],
+    "n_raw_records": 6,
+    "n_clusters": 4,
+    "n_merged": 4,
+    "determinism": "记录与簇均按 ID 排序，重复运行结果一致"
+  },
+  "is_demo_run": true,
+  "demo_note": "本次运行使用随包示例 examples/case_min.json，结果只用于验证流程，不是赛事正式案例的输出"
+}
