@@ -1,0 +1,19 @@
+field,canonical_type,crossref,europepmc,openalex,pubmed,arxiv,datacite,semantic_scholar,note
+title,string,title[0],title,title|display_name,MedlineCitation.Article.ArticleTitle,title,titles[0].title,title,去掉JATS标签与结尾句点后比对
+authors,list[author],author[],authorString(需拆),authorships[].author.display_name,AuthorList.Author,author[].name,creators[],authors[],统一为 family/given；东方姓名按"姓 缩写"识别
+year,int,published-print>published-online>issued.date-parts[0][0],pubYear,journalInfo.yearOfPublication,publication_year,PubDate.Year,published,publicationYear,year,只取四位年；范围校验1500-2100
+journal,string,container-title[0],journalTitle|journalInfo.journal.title,primary_location.source.display_name,Journal.Title,venue|journal.name,Publisher 无期刊字段,不提供,titles/creators 无刊名,期刊名不做强归一，保留原写法并记录差异
+volume,string,volume,journalVolume,biblio.volume,JournalIssue.Volume,不提供,不提供,—,卷号缺失多为库能力问题
+issue,string,issue,issue,biblio.issue,JournalIssue.Issue,不提供,不提供,—,同上
+pages,string,page,pageInfo,biblio.first_page,Pagination.StartPage,不提供,不提供,—,只取起始页也可，标注为不完整
+doi,string,DOI(权威),doi,doi,ELocationID(需过滤),doi,doi,externalIds.DOI,去前缀与空白；比对用小写，显示保留原大小写
+pmid,string,不提供,pmid,ids.pmid,MedlineCitation.PMID,不提供,不提供,externalIds.PubMed,生医库专有
+pmcid,string,不提供,pmcid,ids.pmcid,ArticleIdList.PMC,不提供,不提供,—,全文库专有
+arxiv_id,string,不提供,部分,ids.arxiv,不提供,id,不提供,externalIds.ArXiv,预印本专有
+openalex_id,string,不提供,不提供,id,不提供,不提供,不提供,—,
+s2_id,string,不提供,不提供,不提供,不提供,不提供,不提供,paperId,
+type,string,type,pubType,type,PublicationType,primary_category,types.resourceTypeGeneral,publicationTypes[],保留原值并映射到 article/review/preprint/dataset/retraction
+abstract,string,abstract(常缺),abstractText,abstract_inverted_index(需还原),Abstract.AbstractText,summary,不提供,abstract,空白与null区别对待：null=absent，空串=unknown
+url,string,URL,fullTextUrlList,landing_page_url,不提供,id( abs 链接),url,url,优先 DOI 解析地址
+publisher,string,publisher,不提供,host_organization_name,不提供,不提供,publisher,不提供,
+language,string,language,language,language,不提供,不提供,不提供,不提供,ISO 639-1 优先
