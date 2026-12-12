@@ -1,0 +1,38 @@
+{
+  "$schema": "https://playground.agentic.science/schemas/characterization/v1",
+  "task_type": "skill_authoring",
+  "note": "本题不是论文复现任务，deviations_from_paper 为空是正确结果：本包交付的是可被平台加载执行的 Skill（SKILL.md + 纯标准库脚本），由平台在 3 个隐藏案例上运行后评分。下列 envelope / failure_modes 均来自本地实测，不代替正式案例结果。",
+  "deviations_from_paper": [],
+  "envelope": [
+    {"param": "records_per_source", "min": 1, "max": 500, "unit": "条", "tested": false},
+    {"param": "sources_per_case", "min": 1, "max": 7, "unit": "个库", "tested": true},
+    {"param": "budget_requests", "min": 1, "max": 64, "unit": "次模型请求", "tested": false},
+    {"param": "runtime_seconds", "min": 1, "max": 900, "unit": "秒", "tested": false}
+  ],
+  "failure_modes": [
+    {
+      "condition": "目标库 TLS 握手超时或被墙（本机实测 Crossref / Europe PMC 均出现 SSL handshake timeout）",
+      "symptom": "该库被标记 failed 并写入 source_matrix 与缺口清单（severity=high），不返回空结果，也不影响其他库的合并",
+      "evidence_artifact": "artifact-16"
+    },
+    {
+      "condition": "案例只给扁平记录列表，没有 source_responses / sources 声明",
+      "symptom": "回退到 generic 字段映射并把整批记录收敛成单一来源，避免把同一批记录误判成多库交叉验证",
+      "evidence_artifact": "artifact-22"
+    },
+    {
+      "condition": "作者串是 Europe PMC 的「姓 缩写, 姓 缩写」格式",
+      "symptom": "早期版本会解析成「W., Zhang」这类错位；已在 split_authors 中按姓名对拆分修复，回归用例见 examples/result_min.json",
+      "evidence_artifact": "artifact-6"
+    },
+    {
+      "condition": "同一标题但年份相差 ≥2（预印本 vs 正式发表）",
+      "symptom": "不自动合并，进入 arbitration.csv 由人工裁决，避免把两篇不同工作算成一篇",
+      "evidence_artifact": "artifact-6"
+    }
+  ],
+  "sensitivity": [
+    {"param": "AUTO_TITLE 阈值（0.92）", "range": "0.88..0.96", "outcome_metric": "误合并率 / 漏合并率", "outcome_range": "未做系统扫描；0.88 时同名不同年版本开始被误并为 1 条"},
+    {"param": "YEAR_TOL（1 年）", "range": "0..2", "outcome_metric": "跨库同年记录合并数", "outcome_range": "0 时在线优先库与印刷年不一致的记录漏并"}
+  ]
+}
