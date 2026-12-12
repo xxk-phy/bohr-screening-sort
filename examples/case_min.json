@@ -1,0 +1,111 @@
+{
+  "case_id": "case-demo-001",
+  "research_question": "quantum Fisher information flow in non-Markovian open quantum systems",
+  "sources": ["crossref", "europepmc", "openalex", "pubmed"],
+  "output_contract": {
+    "results": ["title", "authors", "year", "journal", "doi", "type", "abstract"],
+    "notes": "每条结果需含来源与状态"
+  },
+  "reference_set": ["10.1103/physreva.101.012345", "10.1000/missing.ref"],
+  "source_responses": {
+    "crossref": {
+      "status": "ok",
+      "message": {
+        "items": [
+          {
+            "DOI": "10.1103/PhysRevA.101.012345",
+            "title": ["Quantum Fisher information flow in non-Markovian open systems"],
+            "author": [{"family": "Zhang", "given": "Wei"}, {"family": "Li", "given": "Qiang"}],
+            "published-print": {"date-parts": [[2020, 3, 1]]},
+            "container-title": ["Physical Review A"],
+            "volume": "101",
+            "issue": "3",
+            "page": "032116",
+            "type": "journal-article",
+            "publisher": "American Physical Society (APS)",
+            "URL": "https://doi.org/10.1103/PhysRevA.101.012345",
+            "abstract": "We study the flow of quantum Fisher information in non-Markovian open quantum systems."
+          },
+          {
+            "DOI": "10.22331/q-2021-05-04-472",
+            "title": ["Metrological advantage of non-Markovianity"],
+            "author": [{"family": "Chen", "given": "Hao"}],
+            "published-online": {"date-parts": [[2021, 5, 4]]},
+            "container-title": ["Quantum"],
+            "volume": "5",
+            "page": "472",
+            "type": "journal-article",
+            "URL": "https://doi.org/10.22331/q-2021-05-04-472"
+          }
+        ]
+      }
+    },
+    "europepmc": {
+      "status": "ok",
+      "resultList": {
+        "result": [
+          {
+            "id": "32012345",
+            "pmid": "32012345",
+            "pmcid": "PMC7000001",
+            "doi": "10.1103/physreva.101.012345",
+            "title": "<i>Quantum</i> Fisher information flow in non-Markovian open systems.",
+            "authorString": "Zhang W, Li Q.",
+            "pubYear": "2020",
+            "journalTitle": "Physical review. A",
+            "journalVolume": "101",
+            "issue": "3",
+            "pageInfo": "032116",
+            "pubType": "Journal Article",
+            "abstractText": "We study the flow of quantum Fisher information in non-Markovian open quantum systems, with an emphasis on the role of the information backflow."
+          },
+          {
+            "id": "31200001",
+            "pmid": "31200001",
+            "doi": "10.1000/xyz.2018.001",
+            "title": "Quantum Fisher information flow in non-Markovian open systems",
+            "authorString": "Zhang W.",
+            "pubYear": "2018",
+            "journalTitle": "arXiv preprint",
+            "pubType": "Preprint",
+            "abstractText": "Early preprint version of the same study."
+          },
+          {
+            "id": "30555000",
+            "pmid": "30555000",
+            "doi": "",
+            "title": "Retraction of quantum metrology claims",
+            "authorString": "Anonymous.",
+            "pubYear": "2019",
+            "journalTitle": "Journal of Irreproducible Results",
+            "pubType": "Retraction",
+            "abstractText": "Retraction notice."
+          }
+        ]
+      }
+    },
+    "openalex": {
+      "status": "ok",
+      "results": [
+        {
+          "id": "https://openalex.org/W3000000001",
+          "doi": "https://doi.org/10.1103/PhysRevA.101.012345",
+          "title": "Quantum Fisher information flow in non-Markovian open systems",
+          "publication_year": 2020,
+          "authorships": [
+            {"author": {"display_name": "Wei Zhang"}},
+            {"author": {"display_name": "Qiang Li"}}
+          ],
+          "primary_location": {
+            "source": {"display_name": "Physical Review A"},
+            "landing_page_url": "https://openalex.org/W3000000001"
+          },
+          "biblio": {"volume": "101", "issue": "3", "first_page": "032116"},
+          "type": "article",
+          "abstract_inverted_index": {"Quantum": [0], "Fisher": [1], "information": [2], "flow": [3], "in": [4], "non-Markovian": [5], "systems": [6]},
+          "language": "en"
+        }
+      ]
+    }
+  }
+}
