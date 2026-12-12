@@ -1,0 +1,457 @@
+[
+  {
+    "case": "01-qfi-flow",
+    "ok": true,
+    "raw": 45,
+    "baseline_unique": 45,
+    "skill_records": 45,
+    "skill_multi_source": 0,
+    "provenance": 1.0,
+    "gaps": 0,
+    "validation": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "C0",
+          "name": "result.json 可解析",
+          "ok": true,
+          "detail": "result.json"
+        },
+        {
+          "id": "C1",
+          "name": "case_id 与案例一致",
+          "ok": true,
+          "detail": "result=01-qfi-flow case=01-qfi-flow"
+        },
+        {
+          "id": "C2",
+          "name": "容器字段 results 为列表",
+          "ok": true,
+          "detail": "type=list"
+        },
+        {
+          "id": "C3",
+          "name": "记录数与 summary 一致",
+          "ok": true,
+          "detail": "summary=45 actual=45"
+        },
+        {
+          "id": "C4",
+          "name": "每条记录含契约字段",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C5",
+          "name": "DOI 均可回溯到原始响应",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C6",
+          "name": "evidence.json 覆盖全部记录",
+          "ok": true,
+          "detail": "evidence=45 records=45"
+        },
+        {
+          "id": "C7",
+          "name": "每条记录有来源链",
+          "ok": true,
+          "detail": "with_chain=45/45"
+        },
+        {
+          "id": "C8",
+          "name": "状态与缺口一致",
+          "ok": true,
+          "detail": "status=complete gaps_high=0"
+        },
+        {
+          "id": "C9",
+          "name": "记录顺序稳定（按相关性 rank 连续升序）",
+          "ok": true,
+          "detail": "first=[1, 2, 3]"
+        },
+        {
+          "id": "C10",
+          "name": "单源记录已显式标注",
+          "ok": true,
+          "detail": "n_single=45 gap_declared=True"
+        },
+        {
+          "id": "C11",
+          "name": "结果指纹已生成",
+          "ok": true,
+          "detail": "digest=d0fa3dd4c214"
+        }
+      ],
+      "digest": "d0fa3dd4c214",
+      "n_records": 45,
+      "container": "results",
+      "failed": []
+    }
+  },
+  {
+    "case": "02-metrology-nonmarkov",
+    "ok": true,
+    "raw": 25,
+    "baseline_unique": 25,
+    "skill_records": 24,
+    "skill_multi_source": 1,
+    "provenance": 1.0,
+    "gaps": 0,
+    "validation": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "C0",
+          "name": "result.json 可解析",
+          "ok": true,
+          "detail": "result.json"
+        },
+        {
+          "id": "C1",
+          "name": "case_id 与案例一致",
+          "ok": true,
+          "detail": "result=02-metrology-nonmarkov case=02-metrology-nonmarkov"
+        },
+        {
+          "id": "C2",
+          "name": "容器字段 results 为列表",
+          "ok": true,
+          "detail": "type=list"
+        },
+        {
+          "id": "C3",
+          "name": "记录数与 summary 一致",
+          "ok": true,
+          "detail": "summary=24 actual=24"
+        },
+        {
+          "id": "C4",
+          "name": "每条记录含契约字段",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C5",
+          "name": "DOI 均可回溯到原始响应",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C6",
+          "name": "evidence.json 覆盖全部记录",
+          "ok": true,
+          "detail": "evidence=24 records=24"
+        },
+        {
+          "id": "C7",
+          "name": "每条记录有来源链",
+          "ok": true,
+          "detail": "with_chain=24/24"
+        },
+        {
+          "id": "C8",
+          "name": "状态与缺口一致",
+          "ok": true,
+          "detail": "status=complete gaps_high=0"
+        },
+        {
+          "id": "C9",
+          "name": "记录顺序稳定（按相关性 rank 连续升序）",
+          "ok": true,
+          "detail": "first=[1, 2, 3]"
+        },
+        {
+          "id": "C10",
+          "name": "单源记录已显式标注",
+          "ok": true,
+          "detail": "n_single=23 gap_declared=True"
+        },
+        {
+          "id": "C11",
+          "name": "结果指纹已生成",
+          "ok": true,
+          "detail": "digest=a92ccb3eb8be"
+        }
+      ],
+      "digest": "a92ccb3eb8be",
+      "n_records": 24,
+      "container": "results",
+      "failed": []
+    }
+  },
+  {
+    "case": "03-perovskite",
+    "ok": true,
+    "raw": 25,
+    "baseline_unique": 25,
+    "skill_records": 25,
+    "skill_multi_source": 0,
+    "provenance": 1.0,
+    "gaps": 0,
+    "validation": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "C0",
+          "name": "result.json 可解析",
+          "ok": true,
+          "detail": "result.json"
+        },
+        {
+          "id": "C1",
+          "name": "case_id 与案例一致",
+          "ok": true,
+          "detail": "result=03-perovskite case=03-perovskite"
+        },
+        {
+          "id": "C2",
+          "name": "容器字段 results 为列表",
+          "ok": true,
+          "detail": "type=list"
+        },
+        {
+          "id": "C3",
+          "name": "记录数与 summary 一致",
+          "ok": true,
+          "detail": "summary=25 actual=25"
+        },
+        {
+          "id": "C4",
+          "name": "每条记录含契约字段",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C5",
+          "name": "DOI 均可回溯到原始响应",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C6",
+          "name": "evidence.json 覆盖全部记录",
+          "ok": true,
+          "detail": "evidence=25 records=25"
+        },
+        {
+          "id": "C7",
+          "name": "每条记录有来源链",
+          "ok": true,
+          "detail": "with_chain=25/25"
+        },
+        {
+          "id": "C8",
+          "name": "状态与缺口一致",
+          "ok": true,
+          "detail": "status=complete gaps_high=0"
+        },
+        {
+          "id": "C9",
+          "name": "记录顺序稳定（按相关性 rank 连续升序）",
+          "ok": true,
+          "detail": "first=[1, 2, 3]"
+        },
+        {
+          "id": "C10",
+          "name": "单源记录已显式标注",
+          "ok": true,
+          "detail": "n_single=25 gap_declared=True"
+        },
+        {
+          "id": "C11",
+          "name": "结果指纹已生成",
+          "ok": true,
+          "detail": "digest=203e0f20454a"
+        }
+      ],
+      "digest": "203e0f20454a",
+      "n_records": 25,
+      "container": "results",
+      "failed": []
+    }
+  },
+  {
+    "case": "04-qfi-broad",
+    "ok": true,
+    "raw": 45,
+    "baseline_unique": 45,
+    "skill_records": 44,
+    "skill_multi_source": 0,
+    "provenance": 1.0,
+    "gaps": 0,
+    "validation": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "C0",
+          "name": "result.json 可解析",
+          "ok": true,
+          "detail": "result.json"
+        },
+        {
+          "id": "C1",
+          "name": "case_id 与案例一致",
+          "ok": true,
+          "detail": "result=04-qfi-broad case=04-qfi-broad"
+        },
+        {
+          "id": "C2",
+          "name": "容器字段 results 为列表",
+          "ok": true,
+          "detail": "type=list"
+        },
+        {
+          "id": "C3",
+          "name": "记录数与 summary 一致",
+          "ok": true,
+          "detail": "summary=44 actual=44"
+        },
+        {
+          "id": "C4",
+          "name": "每条记录含契约字段",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C5",
+          "name": "DOI 均可回溯到原始响应",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C6",
+          "name": "evidence.json 覆盖全部记录",
+          "ok": true,
+          "detail": "evidence=44 records=44"
+        },
+        {
+          "id": "C7",
+          "name": "每条记录有来源链",
+          "ok": true,
+          "detail": "with_chain=44/44"
+        },
+        {
+          "id": "C8",
+          "name": "状态与缺口一致",
+          "ok": true,
+          "detail": "status=complete gaps_high=0"
+        },
+        {
+          "id": "C9",
+          "name": "记录顺序稳定（按相关性 rank 连续升序）",
+          "ok": true,
+          "detail": "first=[1, 2, 3]"
+        },
+        {
+          "id": "C10",
+          "name": "单源记录已显式标注",
+          "ok": true,
+          "detail": "n_single=44 gap_declared=True"
+        },
+        {
+          "id": "C11",
+          "name": "结果指纹已生成",
+          "ok": true,
+          "detail": "digest=eff3c7aa9e72"
+        }
+      ],
+      "digest": "eff3c7aa9e72",
+      "n_records": 44,
+      "container": "results",
+      "failed": []
+    }
+  },
+  {
+    "case": "05-known-paper",
+    "ok": true,
+    "raw": 22,
+    "baseline_unique": 21,
+    "skill_records": 20,
+    "skill_multi_source": 1,
+    "provenance": 1.0,
+    "gaps": 0,
+    "validation": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "C0",
+          "name": "result.json 可解析",
+          "ok": true,
+          "detail": "result.json"
+        },
+        {
+          "id": "C1",
+          "name": "case_id 与案例一致",
+          "ok": true,
+          "detail": "result=05-known-paper case=05-known-paper"
+        },
+        {
+          "id": "C2",
+          "name": "容器字段 results 为列表",
+          "ok": true,
+          "detail": "type=list"
+        },
+        {
+          "id": "C3",
+          "name": "记录数与 summary 一致",
+          "ok": true,
+          "detail": "summary=20 actual=20"
+        },
+        {
+          "id": "C4",
+          "name": "每条记录含契约字段",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C5",
+          "name": "DOI 均可回溯到原始响应",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "id": "C6",
+          "name": "evidence.json 覆盖全部记录",
+          "ok": true,
+          "detail": "evidence=20 records=20"
+        },
+        {
+          "id": "C7",
+          "name": "每条记录有来源链",
+          "ok": true,
+          "detail": "with_chain=20/20"
+        },
+        {
+          "id": "C8",
+          "name": "状态与缺口一致",
+          "ok": true,
+          "detail": "status=complete gaps_high=0"
+        },
+        {
+          "id": "C9",
+          "name": "记录顺序稳定（按相关性 rank 连续升序）",
+          "ok": true,
+          "detail": "first=[1, 2, 3]"
+        },
+        {
+          "id": "C10",
+          "name": "单源记录已显式标注",
+          "ok": true,
+          "detail": "n_single=19 gap_declared=True"
+        },
+        {
+          "id": "C11",
+          "name": "结果指纹已生成",
+          "ok": true,
+          "detail": "digest=747f788f8fdb"
+        }
+      ],
+      "digest": "747f788f8fdb",
+      "n_records": 20,
+      "container": "results",
+      "failed": []
+    }
+  }
+]
